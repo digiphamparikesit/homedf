@@ -50,8 +50,20 @@
     display:flex; align-items:center; justify-content:center;
     box-shadow: var(--shadow);
     flex-shrink:0;
+    text-decoration:none;
+    cursor:pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
   }
   .capsule-logo svg{ width:28px; height:28px; }
+
+  .capsule-logo:hover{
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 14px 26px rgba(16,36,26,0.22);
+  }
+  .capsule-logo:active{
+    transform: scale(0.94);
+  }
 
   header h1{
     font-family:'Space Grotesk', sans-serif;
@@ -205,12 +217,12 @@
 <div class="wrap">
 
   <header>
-    <div class="capsule-logo">
+    <a class="capsule-logo" href="https://linkfrm.netlify.app/" target="_blank" rel="noopener" aria-label="Buka Link FRM" title="Buka Link FRM">
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M4 14L14 4C16.2091 1.79086 19.7909 1.79086 22 4C24.2091 6.20914 24.2091 9.79086 22 12L12 22C9.79086 24.2091 6.20914 24.2091 4 22C1.79086 19.7909 1.79086 16.2091 4 14Z" fill="#A9E4B5" transform="scale(0.85) translate(0,0)"/>
         <line x1="9" y1="9" x2="15" y2="15" stroke="#163A2E" stroke-width="2"/>
       </svg>
-    </div>
+    </a>
     <div>
       <h1>Digi<span>pharm</span> V.4</h1>
       <p>Portal terpusat untuk seluruh aplikasi Digipharm</p>
