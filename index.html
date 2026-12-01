@@ -5,439 +5,226 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digipharm V.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --forest: #163A2E;
-    --pine: #1F5C43;
-    --sage: #4E8B6C;
-    --mint: #A9E4B5;
-    --cream: #F4F8F2;
-    --paper: #FFFFFF;
-    --amber: #E0A93E;
-    --ink: #10241A;
-    --muted: #5C7568;
-    --shadow: 0 10px 30px rgba(16,36,26,0.10);
+    --white:#FFFFFF;
+    --mist:#F2FAF5;
+    --mint:#D5F0DF;
+    --leaf:#2FA36B;
+    --green:#1B7F55;
+    --deep:#0E3B2A;
+    --ink:#14291F;
+    --muted:#667D70;
+    --line:rgba(27,127,85,.14);
   }
-
-  *{box-sizing:border-box; margin:0; padding:0;}
-
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    font-family:'Inter', sans-serif;
-    background:
-      radial-gradient(circle at 8% 0%, rgba(169,228,181,0.35), transparent 45%),
-      radial-gradient(circle at 100% 20%, rgba(224,169,62,0.10), transparent 40%),
-      var(--cream);
-    color: var(--ink);
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#fff 0%,var(--mist) 100%);
     min-height:100vh;
-    padding: 40px 20px 70px;
+    overflow-x:hidden;
   }
 
-  .wrap{ max-width: 1080px; margin: 0 auto; }
+  /* ===== BACKDROP ANIMASI ===== */
+  .backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .blob{
+    position:absolute;border-radius:50%;
+    filter:blur(70px);opacity:.55;
+    will-change:transform;
+  }
+  .b1{width:520px;height:520px;background:#BDE9CE;top:-160px;left:-120px;animation:drift1 22s ease-in-out infinite}
+  .b2{width:440px;height:440px;background:#9ADBB5;bottom:-140px;right:-100px;animation:drift2 26s ease-in-out infinite}
+  .b3{width:340px;height:340px;background:#E3F7EA;top:38%;left:46%;animation:drift3 30s ease-in-out infinite}
+  @keyframes drift1{50%{transform:translate(160px,120px) scale(1.15)}}
+  @keyframes drift2{50%{transform:translate(-180px,-110px) scale(1.1)}}
+  @keyframes drift3{50%{transform:translate(-140px,90px) scale(.9)}}
 
-  /* HEADER */
+  .caps{
+    position:absolute;width:70px;height:26px;border-radius:999px;
+    border:1.5px solid rgba(27,127,85,.28);
+    background:linear-gradient(90deg,rgba(47,163,107,.16) 50%,rgba(255,255,255,.55) 50%);
+    left:var(--x);top:110%;
+    animation:rise var(--d) linear infinite;
+    animation-delay:var(--delay);
+    transform:rotate(var(--r));
+  }
+  @keyframes rise{
+    from{transform:translateY(0) rotate(var(--r))}
+    to{transform:translateY(-130vh) rotate(calc(var(--r) + 200deg))}
+  }
+
+  /* ===== LAYOUT ===== */
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:26px 22px 64px}
+
   header{
-    display:flex;
-    align-items:center;
-    gap:18px;
-    margin-bottom: 46px;
+    position:sticky;top:0;z-index:10;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
   }
+  .bar{
+    max-width:1120px;margin:0 auto;padding:14px 22px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .logo{
+    width:52px;height:52px;border-radius:16px;background:var(--green);
+    display:grid;place-items:center;flex-shrink:0;
+    box-shadow:0 8px 22px rgba(27,127,85,.28);
+    transition:transform .18s ease;
+  }
+  .logo:hover{transform:rotate(-8deg) scale(1.06)}
+  .logo:focus-visible,.card:focus-visible,.search input:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+  .logo svg{width:26px;height:26px}
+  .title{flex:1;min-width:200px}
+  h1{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.03em;color:var(--deep);line-height:1.1}
+  .title p{color:var(--muted);font-size:14px;margin-top:5px}
 
-  .capsule-logo{
-    width:56px; height:56px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--pine), var(--sage));
-    display:flex; align-items:center; justify-content:center;
-    box-shadow: var(--shadow);
-    flex-shrink:0;
-    text-decoration:none;
-    cursor:pointer;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
-    -webkit-tap-highlight-color: transparent;
+  .search{position:relative;width:min(100%,300px)}
+  .search input{
+    width:100%;padding:12px 16px 12px 42px;font:inherit;font-size:14px;color:var(--ink);
+    background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:14px;
+    transition:border-color .2s,box-shadow .2s;
   }
-  .capsule-logo svg{ width:28px; height:28px; }
+  .search input:focus{border-color:var(--leaf);box-shadow:0 0 0 4px rgba(47,163,107,.14)}
+  .search svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted)}
 
-  .capsule-logo:hover{
-    transform: translateY(-2px) scale(1.05);
-    box-shadow: 0 14px 26px rgba(16,36,26,0.22);
-  }
-  .capsule-logo:active{
-    transform: scale(0.94);
-  }
+  .meta{font-size:13px;color:var(--muted);margin-bottom:16px}
 
-  header h1{
-    font-family:'Space Grotesk', sans-serif;
-    font-size: clamp(28px, 4vw, 40px);
-    color: var(--forest);
-    letter-spacing:-0.02em;
-    line-height:1.1;
-  }
-  header h1 span{ color: var(--sage); }
-
-  header p{
-    color: var(--muted);
-    font-size: 14.5px;
-    margin-top:4px;
-  }
-
-  /* capsule divider - signature element */
-  .divider{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin: 8px 0 34px;
-  }
-  .divider .track{
-    flex:1;
-    height:10px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--pine) 0%, var(--pine) 50%, var(--mint) 50%, var(--mint) 100%);
-    opacity:0.85;
-  }
-  .divider span{
-    font-size:11px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color: var(--sage);
-    font-weight:600;
-    white-space:nowrap;
-  }
-
-  /* GRID - tampilan ala home screen HP */
-  .grid{
-    display:grid;
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    gap: 24px 14px;
-  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 
   .card{
-    background: none;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    gap: 9px;
-    text-decoration:none;
-    cursor:pointer;
-    -webkit-tap-highlight-color: transparent;
+    display:flex;gap:14px;align-items:flex-start;
+    padding:18px;text-decoration:none;color:inherit;
+    background:rgba(255,255,255,.78);backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:18px;
+    transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
   }
+  .card:hover{
+    transform:translateY(-3px);background:#fff;border-color:rgba(47,163,107,.5);
+    box-shadow:0 12px 28px rgba(27,127,85,.12);
+  }
+  .card:active{transform:scale(.98)}
+  .ic{
+    width:44px;height:44px;border-radius:13px;background:var(--mint);
+    display:grid;place-items:center;font-size:22px;flex-shrink:0;
+    transition:background .2s;
+  }
+  .card:hover .ic{background:var(--leaf)}
+  .txt h3{font-size:14.5px;font-weight:700;color:var(--deep);line-height:1.3}
+  .txt p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
 
-  .icon-badge{
-    width:64px; height:64px;
-    border-radius: 18px;
-    background: linear-gradient(150deg, var(--pine), var(--sage));
-    color: var(--mint);
-    display:flex; align-items:center; justify-content:center;
-    font-size:28px;
-    box-shadow: var(--shadow);
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
-  }
-  .card:active .icon-badge{
-    transform: scale(0.90);
-    box-shadow: 0 4px 12px rgba(16,36,26,0.18);
-  }
-  @media (hover:hover){
-    .card:hover .icon-badge{
-      transform: translateY(-3px) scale(1.04);
-      box-shadow: 0 14px 26px rgba(16,36,26,0.20);
-    }
-  }
+  .empty{display:none;text-align:center;color:var(--muted);padding:48px 0;font-size:14px}
 
-  .card h3{
-    font-family:'Inter', sans-serif;
-    font-weight:600;
-    font-size: 12.5px;
-    color: var(--forest);
-    line-height:1.3;
-    max-width: 100px;
-  }
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:48px}
 
-  /* deskripsi disembunyikan pada tampilan ikon, tetap ada untuk aksesibilitas */
-  .card p{
-    position:absolute;
-    width:1px; height:1px;
-    overflow:hidden;
-    clip:rect(0,0,0,0);
-    white-space:nowrap;
+  @media (max-width:520px){
+    .wrap{padding-top:18px}
+    .grid{grid-template-columns:1fr}
+    .search{width:100%}
   }
-
-  /* FOOTER MENU BUTTONS */
-  .footer-menu{
-    margin-top: 56px;
-    background: var(--forest);
-    border-radius: 22px;
-    padding: 26px 24px;
-    box-shadow: var(--shadow);
-  }
-  .footer-menu h4{
-    font-family:'Space Grotesk', sans-serif;
-    color: var(--mint);
-    font-size: 14px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    margin-bottom: 16px;
-  }
-  .quick-links{
-    display:flex;
-    flex-wrap:wrap;
-    gap: 12px;
-  }
-  .quick-links a{
-    text-decoration:none;
-    color: var(--forest);
-    background: var(--mint);
-    font-weight:600;
-    font-size: 13.5px;
-    padding: 11px 20px;
-    border-radius: 999px;
-    transition: background 0.2s ease, transform 0.15s ease;
-  }
-  .quick-links a:hover{
-    background: var(--amber);
-    transform: translateY(-2px);
-  }
-
-  footer.copy{
-    text-align:center;
-    color: var(--muted);
-    font-size: 12.5px;
-    margin-top: 34px;
-  }
-
-  @media (max-width:480px){
-    header{ align-items:flex-start; }
-    .grid{ grid-template-columns: 1fr 1fr; }
+  @media (prefers-reduced-motion:reduce){
+    .blob,.caps{animation:none}
+    .caps{top:60%}
+    .card,.logo{transition:none}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <a class="capsule-logo" href="https://linkfrm.netlify.app/" target="_blank" rel="noopener" aria-label="Buka Link FRM" title="Buka Link FRM">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 14L14 4C16.2091 1.79086 19.7909 1.79086 22 4C24.2091 6.20914 24.2091 9.79086 22 12L12 22C9.79086 24.2091 6.20914 24.2091 4 22C1.79086 19.7909 1.79086 16.2091 4 14Z" fill="#A9E4B5" transform="scale(0.85) translate(0,0)"/>
-        <line x1="9" y1="9" x2="15" y2="15" stroke="#163A2E" stroke-width="2"/>
-      </svg>
+<div class="backdrop" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <span class="caps" style="--x:8%;--d:34s;--delay:-6s;--r:25deg"></span>
+  <span class="caps" style="--x:24%;--d:42s;--delay:-24s;--r:-40deg"></span>
+  <span class="caps" style="--x:46%;--d:38s;--delay:-14s;--r:70deg"></span>
+  <span class="caps" style="--x:63%;--d:46s;--delay:-34s;--r:-15deg"></span>
+  <span class="caps" style="--x:80%;--d:36s;--delay:-2s;--r:50deg"></span>
+  <span class="caps" style="--x:92%;--d:44s;--delay:-20s;--r:-65deg"></span>
+</div>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="https://linkfrm.netlify.app/" target="_blank" rel="noopener" aria-label="Buka Link FRM" title="Buka Link FRM">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)" fill="#fff"/><line x1="9.2" y1="9.2" x2="14.8" y2="14.8" stroke="#1B7F55" stroke-width="1.8"/></svg>
     </a>
-    <div>
-      <h1>Digi<span>pharm</span> V.4</h1>
+    <div class="title">
+      <h1>Digipharm V.4</h1>
       <p>Portal terpusat untuk seluruh aplikasi Digipharm</p>
     </div>
-  </header>
-
-  <div class="divider">
-    <span>Pilih Aplikasi</span>
-    <div class="track"></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari aplikasi" autocomplete="off" aria-label="Cari aplikasi">
+    </label>
   </div>
+</header>
 
-  <!-- ====================================================
-       CARA EDIT: ubah judul, deskripsi, ikon (emoji), dan
-       href pada setiap <a class="card"> di bawah ini sesuai
-       link aplikasi GitHub / hosting Anda masing-masing.
-       Salin blok <div class="card">...</div> untuk menambah
-       menu baru.
-  ======================================================= -->
-  <div class="grid">
-    <a class="card" href="https://digiphamparikesit.github.io/sobat-parikesit/" target="_blank" rel="noopener" aria-label="Data Delivery Obat">
-      <div class="icon-badge">🧾</div>
-      <h3>Sobat Parikesit</h3>
-      <p>data lokasi pasien dan alamat.</p>
-    </a>
+<div class="wrap">
 
-    <a class="card" href="https://digiphamparikesit.github.io/digipharm-surat-farmasi/" target="_blank" rel="noopener" aria-label="Surat Farmasi">
-      <div class="icon-badge">📋</div>
-      <h3>Surat Farmasi</h3>
-      <p>Surat masuk, surat keluar, dan BA serah terima farmasi.</p>
-    </a>
+  <p class="meta" id="meta"></p>
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty">Tidak ada aplikasi yang cocok. Coba kata kunci lain.</p>
 
-    <a class="card" href="https://form-mutasi-obat-bmhp.netlify.app/" target="_blank" rel="noopener" aria-label="Daftar Mutasi Ruangan">
-      <div class="icon-badge">📦</div>
-      <h3>Daftar Mutasi Ruangan</h3>
-      <p>Data amprahan obat &amp; BMHP tiap ruangan.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/sdm/" target="_blank" rel="noopener" aria-label="SDM">
-      <div class="icon-badge">📊</div>
-      <h3>SDM</h3>
-      <p>Data SDM, jenis kelamin, dan profesi tenaga kerja.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/jadwal-new/" target="_blank" rel="noopener" aria-label="Jadwal Farmasi">
-      <div class="icon-badge">👤</div>
-      <h3>Jadwal Farmasi</h3>
-      <p>Data staf, jadwal shift, dan hak akses pengguna.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/fascon/" target="_blank" rel="noopener" aria-label="Fascon">
-      <div class="icon-badge">🧮</div>
-      <h3>Fascon</h3>
-      <p>Kalkulator obat untuk perhitungan cepat dan akurat.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/broadcast-wa/" target="_blank" rel="noopener" aria-label="Broadcast WA">
-      <div class="icon-badge">📣</div>
-      <h3>Broadcast WA</h3>
-      <p>Kirim pesan broadcast WhatsApp secara cepat dan terstruktur.</p>
-    </a>
-    <a class="card" href="https://ifrs-amp.github.io/ifrs_amp/" target="_blank" rel="noopener" aria-label="Surat Masuk & SDM">
-      <div class="icon-badge">📥</div>
-      <h3>Surat Masuk &amp; SDM</h3>
-      <p>Data surat masuk dan informasi SDM farmasi.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/logbook1/" target="_blank" rel="noopener" aria-label="Log Admin">
-      <div class="icon-badge">📔</div>
-      <h3>Log Admin</h3>
-      <p>Logbook aktivitas admin farmasi.</p>
-    </a>
-
-    <a class="card" href="https://script.google.com/macros/s/AKfycbwjQc7bpKRHnzHTEp4Zxo-vK_LQMfAiqBkfT6_Z3Fjt7ZrQA0unmp2CzoZgwbci-xpS/exec" target="_blank" rel="noopener" aria-label="Troly Emergency Ruangan">
-      <div class="icon-badge">🚨</div>
-      <h3>Troly Emergency Ruangan</h3>
-      <p>Data dan log troly emergency tiap ruangan.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/ekinomantok/" target="_blank" rel="noopener" aria-label="Pengantar Obat Ruangan">
-      <div class="icon-badge">🚚</div>
-      <h3>Pengantar Obat Ruangan</h3>
-      <p>Log pengantaran obat ke tiap ruangan.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/logbook-farklin/" target="_blank" rel="noopener" aria-label="Farmasi Klinis">
-      <div class="icon-badge">🩺</div>
-      <h3>Farmasi Klinis</h3>
-      <p>Logbook kegiatan farmasi klinis.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/obat-program-new/" target="_blank" rel="noopener" aria-label="Laporan Obat Program">
-      <div class="icon-badge">📈</div>
-      <h3>Laporan Obat Program</h3>
-      <p>Laporan penggunaan obat program.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/laporan-harian-farmasi/" target="_blank" rel="noopener" aria-label="Laporan Harian Depo Farmasi">
-      <div class="icon-badge">📆</div>
-      <h3>Laporan Harian Depo Farmasi</h3>
-      <p>Laporan kegiatan harian depo farmasi.</p>
-    </a>
-
-    <!-- MENU: LAPORAN HARIAN IFRS -->
-    <a class="card" href="https://digiphamparikesit.github.io/lap-ifrs/" target="_blank" rel="noopener" aria-label="Laporan Harian IFRS">
-      <div class="icon-badge">🗓️</div>
-      <h3>Laporan Harian IFRS</h3>
-      <p>Laporan harian instalasi farmasi rumah sakit (IFRS).</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/logbook-farklin/" target="_blank" rel="noopener" aria-label="Log Apoteker">
-      <div class="icon-badge">👨‍⚕️</div>
-      <h3>Log Apoteker</h3>
-      <p>Logbook kegiatan apoteker farmasi klinis.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/rko-obat-bmhp/" target="_blank" rel="noopener" aria-label="RKO Obat & BMHP">
-      <div class="icon-badge">📋</div>
-      <h3>RKO Obat &amp; BMHP</h3>
-      <p>Rencana kebutuhan obat dan BMHP.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/bcwa-new/" target="_blank" rel="noopener" aria-label="Broadcast WA NEW">
-      <div class="icon-badge">📣</div>
-      <h3>Broadcast WA NEW</h3>
-      <p>Versi baru pengiriman broadcast WhatsApp.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/rko-v2/" target="_blank" rel="noopener" aria-label="RKO V2">
-      <div class="icon-badge">📋</div>
-      <h3>RKO V2</h3>
-      <p>Rencana kebutuhan obat versi 2.</p>
-    </a>
-
-    <!-- MENU: ANALISA RKO -->
-    <a class="card" href="https://digiphamparikesit.github.io/analisa-RKO/#/dashboard" target="_blank" rel="noopener" aria-label="Analisa RKO">
-      <div class="icon-badge">📉</div>
-      <h3>Analisa RKO</h3>
-      <p>Dashboard analisa Rencana Kebutuhan Obat (RKO).</p>
-    </a>
-
-    <!-- MENU: CAPD -->
-    <a class="card" href="https://digiphamparikesit.github.io/capd/dashboard.html" target="_blank" rel="noopener" aria-label="CAPD">
-      <div class="icon-badge">🩸</div>
-      <h3>CAPD</h3>
-      <p>Dashboard layanan CAPD (Continuous Ambulatory Peritoneal Dialysis).</p>
-    </a>
-
-    <!-- MENU: OBAT TB MDR -->
-    <a class="card" href="https://digiphamparikesit.github.io/tbmdr/" target="_blank" rel="noopener" aria-label="Obat TB MDR">
-      <div class="icon-badge">🫁</div>
-      <h3>Obat TB MDR</h3>
-      <p>Pengelolaan dan pelaporan obat TB MDR.</p>
-    </a>
-
-    <!-- MENU BARU: PLATE SCREW -->
-    <a class="card" href="https://digiphamparikesit.github.io/plate-screw/" target="_blank" rel="noopener" aria-label="Plate Screw">
-      <div class="icon-badge">🔩</div>
-      <h3>Plate Screw</h3>
-      <p>Pengelolaan dan pendataan plate &amp; screw alat kesehatan.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/ed-obat/" target="_blank" rel="noopener" aria-label="Obat & BMHP Expired">
-      <div class="icon-badge">⏰</div>
-      <h3>Obat &amp; BMHP Expired</h3>
-      <p>Laporan obat dan BMHP mendekati atau sudah kadaluarsa.</p>
-    </a>
-
-    <a class="card" href="https://digiphamparikesit.github.io/sbbk-dinkes/" target="_blank" rel="noopener" aria-label="SBBK Dinkes">
-      <div class="icon-badge">🏥</div>
-      <h3>SBBK Dinkes</h3>
-      <p>Surat Bukti Barang Keluar untuk Dinas Kesehatan.</p>
-    </a>
-
-    <a class="card" href="https://gdngfrmsparikesit-farm.github.io/eforce/index.html" target="_blank" rel="noopener" aria-label="E-Force">
-      <div class="icon-badge">💉</div>
-      <h3>E-Force</h3>
-      <p>Aplikasi pengajuan obat baru.</p>
-    </a>
-
-  </div>
-
-  <!-- FOOTER: tombol menu cepat -->
-  <div class="footer-menu">
-    <h4>Menu Cepat</h4>
-    <div class="quick-links">      <a href="https://digiphamparikesit.github.io/sobat-parikesit/" target="_blank" rel="noopener">Sobat Parikesit</a>
-      <a href="https://digiphamparikesit.github.io/digipharm-surat-farmasi/" target="_blank" rel="noopener">Surat Farmasi</a>
-      <a href="https://form-mutasi-obat-bmhp.netlify.app/" target="_blank" rel="noopener">Mutasi Ruangan</a>
-      <a href="https://digiphamparikesit.github.io/sdm/" target="_blank" rel="noopener">SDM</a>
-      <a href="https://digiphamparikesit.github.io/jadwal-new/" target="_blank" rel="noopener">Jadwal Farmasi</a>
-      <a href="https://digiphamparikesit.github.io/fascon/" target="_blank" rel="noopener">Fascon</a>
-      <a href="https://digiphamparikesit.github.io/broadcast-wa/" target="_blank" rel="noopener">Broadcast WA</a>      
-      <a href="https://ifrs-amp.github.io/ifrs_amp/" target="_blank" rel="noopener">Surat Masuk &amp; SDM</a>
-      <a href="https://digiphamparikesit.github.io/logbook1/" target="_blank" rel="noopener">Log Admin</a>
-      <a href="https://script.google.com/macros/s/AKfycbwjQc7bpKRHnzHTEp4Zxo-vK_LQMfAiqBkfT6_Z3Fjt7ZrQA0unmp2CzoZgwbci-xpS/exec" target="_blank" rel="noopener">Troly Emergency</a>
-      <a href="https://digiphamparikesit.github.io/ekinomantok/" target="_blank" rel="noopener">Pengantar Obat Ruangan</a>
-      <a href="https://digiphamparikesit.github.io/logbook-farklin/" target="_blank" rel="noopener">Farmasi Klinis</a>
-      <a href="https://digiphamparikesit.github.io/obat-program-new/" target="_blank" rel="noopener">Laporan Obat Program</a>
-      <a href="https://digiphamparikesit.github.io/laporan-harian-farmasi/" target="_blank" rel="noopener">Laporan Harian Depo Farmasi</a>
-      <a href="https://digiphamparikesit.github.io/lap-ifrs/" target="_blank" rel="noopener">Laporan Harian IFRS</a>
-      <a href="https://digiphamparikesit.github.io/logbook-farklin/" target="_blank" rel="noopener">Log Apoteker</a>
-      <a href="https://digiphamparikesit.github.io/rko-obat-bmhp/" target="_blank" rel="noopener">RKO Obat &amp; BMHP</a>
-      <a href="https://digiphamparikesit.github.io/bcwa-new/" target="_blank" rel="noopener">Broadcast WA NEW</a>
-      <a href="https://digiphamparikesit.github.io/rko-v2/" target="_blank" rel="noopener">RKO V2</a>
-      <a href="https://digiphamparikesit.github.io/analisa-RKO/#/dashboard" target="_blank" rel="noopener">Analisa RKO</a>
-      <a href="https://digiphamparikesit.github.io/capd/dashboard.html" target="_blank" rel="noopener">CAPD</a>
-      <a href="https://digiphamparikesit.github.io/tbmdr/" target="_blank" rel="noopener">Obat TB MDR</a>
-      <a href="https://digiphamparikesit.github.io/plate-screw/" target="_blank" rel="noopener">Plate Screw</a>
-      <a href="https://digiphamparikesit.github.io/ed-obat/" target="_blank" rel="noopener">Obat &amp; BMHP Expired</a>
-      <a href="https://digiphamparikesit.github.io/sbbk-dinkes/" target="_blank" rel="noopener">SBBK Dinkes</a>
-      <a href="https://gdngfrmsparikesit-farm.github.io/eforce/index.html" target="_blank" rel="noopener">E-Force</a>
-    </div>
-  </div>
-
-  <footer class="copy">Digipharm V.4 — Dashboard Internal Aplikasi</footer>
-
+  <footer>Digipharm V.4 — Dashboard Internal Aplikasi</footer>
 </div>
+
+<script>
+/* CARA EDIT: ubah/tambah baris pada daftar APPS: [ikon, judul, deskripsi, link] */
+const APPS = [
+  ["🧾","Sobat Parikesit","Data lokasi pasien dan alamat.","https://digiphamparikesit.github.io/sobat-parikesit/"],
+  ["📋","Surat Farmasi","Surat masuk, surat keluar, dan BA serah terima farmasi.","https://digiphamparikesit.github.io/digipharm-surat-farmasi/"],
+  ["📦","Daftar Mutasi Ruangan","Data amprahan obat & BMHP tiap ruangan.","https://form-mutasi-obat-bmhp.netlify.app/"],
+  ["📊","SDM","Data SDM, jenis kelamin, dan profesi tenaga kerja.","https://digiphamparikesit.github.io/sdm/"],
+  ["👤","Jadwal Farmasi","Data staf, jadwal shift, dan hak akses pengguna.","https://digiphamparikesit.github.io/jadwal-new/"],
+  ["🧮","Fascon","Kalkulator obat untuk perhitungan cepat dan akurat.","https://digiphamparikesit.github.io/fascon/"],
+  ["📣","Broadcast WA","Kirim pesan broadcast WhatsApp secara cepat dan terstruktur.","https://digiphamparikesit.github.io/broadcast-wa/"],
+  ["📥","Surat Masuk & SDM","Data surat masuk dan informasi SDM farmasi.","https://ifrs-amp.github.io/ifrs_amp/"],
+  ["📔","Log Admin","Logbook aktivitas admin farmasi.","https://digiphamparikesit.github.io/logbook1/"],
+  ["🚨","Troly Emergency Ruangan","Data dan log troly emergency tiap ruangan.","https://script.google.com/macros/s/AKfycbwjQc7bpKRHnzHTEp4Zxo-vK_LQMfAiqBkfT6_Z3Fjt7ZrQA0unmp2CzoZgwbci-xpS/exec"],
+  ["🚚","Pengantar Obat Ruangan","Log pengantaran obat ke tiap ruangan.","https://digiphamparikesit.github.io/ekinomantok/"],
+  ["🩺","Farmasi Klinis","Logbook kegiatan farmasi klinis.","https://digiphamparikesit.github.io/logbook-farklin/"],
+  ["📈","Laporan Obat Program","Laporan penggunaan obat program.","https://digiphamparikesit.github.io/obat-program-new/"],
+  ["📆","Laporan Harian Depo Farmasi","Laporan kegiatan harian depo farmasi.","https://digiphamparikesit.github.io/laporan-harian-farmasi/"],
+  ["🗓️","Laporan Harian IFRS","Laporan harian instalasi farmasi rumah sakit (IFRS).","https://digiphamparikesit.github.io/lap-ifrs/"],
+  ["👨‍⚕️","Log Apoteker","Logbook kegiatan apoteker farmasi klinis.","https://digiphamparikesit.github.io/logbook-farklin/"],
+  ["📋","RKO Obat & BMHP","Rencana kebutuhan obat dan BMHP.","https://digiphamparikesit.github.io/rko-obat-bmhp/"],
+  ["📣","Broadcast WA NEW","Versi baru pengiriman broadcast WhatsApp.","https://digiphamparikesit.github.io/bcwa-new/"],
+  ["📋","RKO V2","Rencana kebutuhan obat versi 2.","https://digiphamparikesit.github.io/rko-v2/"],
+  ["📉","Analisa RKO","Dashboard analisa Rencana Kebutuhan Obat (RKO).","https://digiphamparikesit.github.io/analisa-RKO/#/dashboard"],
+  ["🩸","CAPD","Dashboard layanan CAPD (Continuous Ambulatory Peritoneal Dialysis).","https://digiphamparikesit.github.io/capd/dashboard.html"],
+  ["🫁","Obat TB MDR","Pengelolaan dan pelaporan obat TB MDR.","https://digiphamparikesit.github.io/tbmdr/"],
+  ["🔩","Plate Screw","Pengelolaan dan pendataan plate & screw alat kesehatan.","https://digiphamparikesit.github.io/plate-screw/"],
+  ["⏰","Obat & BMHP Expired","Laporan obat dan BMHP mendekati atau sudah kadaluarsa.","https://digiphamparikesit.github.io/ed-obat/"],
+  ["🏥","SBBK Dinkes","Surat Bukti Barang Keluar untuk Dinas Kesehatan.","https://digiphamparikesit.github.io/sbbk-dinkes/"],
+  ["💉","E-Force","Aplikasi pengajuan obat baru.","https://gdngfrmsparikesit-farm.github.io/eforce/index.html"]
+];
+
+const grid = document.getElementById('grid');
+const meta = document.getElementById('meta');
+const empty = document.getElementById('empty');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function render(list){
+  grid.innerHTML = list.map(a =>
+    `<a class="card" href="${a[3]}" target="_blank" rel="noopener">
+      <div class="ic">${a[0]}</div>
+      <div class="txt"><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></div>
+    </a>`).join('');
+  meta.textContent = list.length + ' aplikasi';
+  empty.style.display = list.length ? 'none' : 'block';
+}
+
+document.getElementById('q').addEventListener('input', e => {
+  const k = e.target.value.trim().toLowerCase();
+  render(APPS.filter(a => (a[1] + ' ' + a[2]).toLowerCase().includes(k)));
+});
+
+render(APPS);
+</script>
 </body>
 </html>
